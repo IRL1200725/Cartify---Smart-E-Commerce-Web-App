@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartify — Smart Shopping</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- =============================================
+         NAVIGATION
+    ============================================= -->
+    <nav class="nav">
+
+      <!-- Logo -->
+      <div class="nav-brand" onclick="showPage('home')">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="30" height="30" rx="8" fill="#4f6ef7"/>
+          <path d="M6.5 7h2.5l2.8 10h8.2l2-6.5H11"
+                stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="13.5" cy="20.5" r="1.5" fill="white"/>
+          <circle cx="19"   cy="20.5" r="1.5" fill="white"/>
+          <path d="M21.5 8l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="rgba(255,255,255,.95)"/>
+        </svg>
+        <span class="nav-brand-text">Cart<span>ify</span></span>
+      </div>
+
+      <!-- Page links -->
+      <div class="nav-links">
+        <button class="nav-link active" data-page="home"   onclick="showPage('home', this)">Home</button>
+        <button class="nav-link"        data-page="shop"   onclick="showPage('shop', this)">Shop</button>
+        <button class="nav-link"        data-page="orders" onclick="showPage('orders', this)">Orders</button>
+        <button class="nav-link"        data-page="admin"  onclick="showPage('admin', this)">Admin</button>
+      </div>
+
+      <!-- Right side: search, theme, user, cart -->
+      <div class="nav-right">
+
+        <!-- Theme toggle -->
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          onclick="toggleTheme()"
+          title="Toggle light / dark mode"
+          aria-label="Toggle light / dark mode"
+        >
+          <span id="theme-icon">☀️</span>
+        </button>
+
+        <!-- Search -->
+        <div class="nav-search">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <circle cx="5.5" cy="5.5" r="4" stroke="var(--text-3)" stroke-width="1.25"/>
+            <path d="M9 9l2.5 2.5" stroke="var(--text-3)" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search…" oninput="onSearchInput()" />
+        </div>
+
+        <!-- User area (filled by updateNavUser()) -->
+        <div id="nav-user-area" class="nav-user-area"></div>
+
+        <!-- Cart button -->
+        <button class="nav-cart-btn" onclick="showPage('cart')">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1.5 1.5h2l2 8h6l1.5-5H5" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="7"  cy="11.5" r="1.1" fill="white"/>
+            <circle cx="11" cy="11.5" r="1.1" fill="white"/>
+          </svg>
+          Cart
+          <span class="nav-cart-badge" id="cart-count">0</span>
+        </button>
+
+      </div>
+
+    </nav>
+
+
+    <!-- =============================================
+         PAGE CONTAINERS
+    ============================================= -->
+    <div id="page-home"     class="page active"></div>
+    <div id="page-shop"     class="page"></div>
+    <div id="page-detail"   class="page"></div>
+    <div id="page-cart"     class="page"></div>
+    <div id="page-checkout" class="page"></div>
+    <div id="page-orders"   class="page"></div>
+    <div id="page-admin"    class="page"></div>
+
+  </div>
+
+  <!-- Toast notification host -->
+  <div id="toast-container"></div>
+
+
+  <!--
+    JavaScript — loaded in dependency order.
+  -->
+
+  <!-- Foundation -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/router.js"></script>
+
+  <!-- Features -->
+  <script src="js/auth.js"></script>
+  <script src="js/reviews.js"></script>
+
+  <!-- Page modules -->
+  <script src="js/pages/product-card.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/shop.js"></script>
+  <script src="js/pages/detail.js"></script>
+  <script src="js/pages/cart.js"></script>
+  <script src="js/pages/checkout.js"></script>
+  <script src="js/pages/orders.js"></script>
+  <script src="js/pages/admin.js"></script>
+
+  <!-- Init — runs last -->
+  <script src="js/init.js"></script>
+
+</body>
+</html>
